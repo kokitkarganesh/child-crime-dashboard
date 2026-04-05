@@ -299,13 +299,10 @@ with tabs[4]:
     td.columns = ["State","Registered","Chargesheeted","CS Rate %","Conviction %","Pendency %"]
     td = td.sort_values("Registered",ascending=False).reset_index(drop=True)
     st.dataframe(
-        td.style
-          .background_gradient(subset=["Registered"],cmap="Reds")
-          .background_gradient(subset=["Conviction %"],cmap="Greens")
-          .background_gradient(subset=["Pendency %"],cmap="Reds")
-          .format({"Conviction %":"{:.1f}","Pendency %":"{:.1f}","CS Rate %":"{:.1f}"}),
-        use_container_width=True, height=420
-    )
+    td.style
+      .format({"Conviction %":"{:.1f}","Pendency %":"{:.1f}","CS Rate %":"{:.1f}"}),
+    use_container_width=True, height=420
+)
 
 with tabs[5]:
     st.subheader("Latest News & Updates")
